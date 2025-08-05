@@ -1,0 +1,110 @@
+﻿@model List<CourseContentQuestionDTO>;
+@{
+    Layout = "_LayoutStudent";
+}
+<div class="container mt-5">
+    <h2 class="mb-4">لعبة الذاكرة التعليمية</h2>
+    <div id="memory-game">
+        @foreach (var item in Model)
+        {
+            <div class="card mb-4 question-card" data-question-id="@item.Question.QuestionId">
+                <div class="card-body">
+                    <h4 class="card-title">@item.Question.Title</h4>
+                    <div id="media-container-@item.Question.QuestionId"></div>
+                    <p>@item.Question.Description</p>
+                    <div id="answer-options-@item.Question.QuestionId" class="answer-options"></div>
+                    <button class="btn btn-primary mt-3 reveal-answer-btn" onclick="revealAnswer(@item.Question.QuestionId)">اظهار الإجابة</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+
+<style>
+        .question-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+            .question-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            }
+
+        .answer-options .form-check {
+            transition: opacity 0.5s;
+        }
+
+            .answer-options .form-check.hidden {
+                opacity: 0;
+            }
+
+        .reveal-answer-btn {
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+            .reveal-answer-btn:hover {
+                background-color: #007bff;
+                transform: scale(1.05);
+            }
+    </style>
+
+<script>
+    // Ensure questions array is properly serialized from Razor (assuming it's an array)
+    const questions = @Html.Raw(Json.Serialize(Model));
+
+    function revealAnswer(questionId) {
+        // Find the question with the matching QuestionId
+        const question = questions.find(q => q.QuestionId === questionId);
+
+        if (!question) {
+            console.error(`Question with id ${questionId} not found.`);
+            return;
+        }
+
+        const answerOptions = document.getElementById('answer-options-' + questionId);
+        if (!answerOptions) {
+            console.error(`Answer options container for question ${questionId} not found.`);
+            return;
+        }
+
+        // Generate HTML for answer options
+        answerOptions.innerHTML = `
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="answer-${questionId}" value="${question.Answer1}" id="answer1-${questionId}">
+                    <label class="form-check-label" for="answer1-${questionId}">${question.Answer1}</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="answer-${questionId}" value="${question.Answer2}" id="answer2-${questionId}">
+                    <label class="form-check-label" for="answer2-${questionId}">${question.Answer2}</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="answer-${questionId}" value="${question.Answer3}" id="answer3-${questionId}">
+                    <label class="form-check-label" for="answer3-${questionId}">${question.Answer3}</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="answer-${questionId}" value="${question.Answer4}" id="answer4-${questionId}">
+                    <label class="form-check-label" for="answer4-${questionId}">${question.Answer4}</label>
+                </div>`;
+
+        // Set timeout to hide answers after 10 seconds
+        setTimeout(() => hideAnswer(questionId), 10000);
+
+        // Fade-in effect for answer options
+        const checks = answerOptions.querySelectorAll('.form-check');
+        setTimeout(() => {
+            checks.forEach(check => check.classList.remove('hidden'));
+        }, 10);
+    }
+
+    function hideAnswer(questionId) {
+        const answerOptions = document.getElementById('answer-options-' + questionId);
+        if (answerOptions) {
+            const checks = answerOptions.querySelectorAll('.form-check');
+            checks.forEach(check => check.classList.add('hidden'));
+            setTimeout(() => answerOptions.innerHTML = '', 500); // Clear after fade-out effect
+        } else {
+            console.error(`Answer options container for question ${questionId} not found.`);
+        }
+    }
+</script>

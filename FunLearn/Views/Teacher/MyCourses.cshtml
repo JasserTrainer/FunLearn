@@ -1,0 +1,50 @@
+﻿@model List<CourseCategory>;
+@{
+    Layout = "_LayoutTeacher";
+}
+<div class="row">
+    <div class="col-md-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <p class="card-title mb-0">My Courses</p>
+                <br />
+                <a asp-action="CreateCourse" class="btn btn-warning">Create New Course</a>
+                <div class="table-responsive">
+                    <table class="table table-striped table-borderless">
+                        <thead>
+                            <tr>
+                                <th>Id</th>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Adding Date</th>
+                                <th>Category</th>
+                                <th colspan="4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.Course.CourseId</td>
+                                    <td class="font-weight-bold">
+                                        <img src="~/uploads/@item.Course.Image" width="140" height="140" />
+                                    </td>
+                                    <td>@item.Course.Title</td>
+                                    <td>@item.Course.CreationDate</td>
+                                    <td>@item.Category.Name</td>
+                                    <td colspan="4">
+                                        <a asp-action="GetCourseContentById" asp-route-Id="@item.Course.CourseId" class="btn btn-warning">Manage Content</a>
+                                        <a asp-action="GetStudentByCourseId" asp-route-Id="@item.Course.CourseId" class="btn btn-warning">Students</a>
+                                        <a asp-action="GetPartnerMessagesByCourseId" asp-route-courseId="@item.Course.CourseId" class="btn btn-warning">Parent Conservation</a>
+                                        <a asp-action="UpdateCourse" asp-route-id="@item.Course.CourseId" class="btn btn-warning">Edit Information</a>
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

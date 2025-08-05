@@ -1,0 +1,55 @@
+﻿@model Tuple<Content,List<ContentType>>;
+@{
+    Layout = "_LayoutTeacher";
+}
+<div class="col-md-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Update Form</h4>
+            <p class="card-description">
+                Update @Model.Item1.Title Details
+            </p>
+
+            <hr />
+            <img src="~/uploads/@Model.Item1.AttachmentPath" class="img-thumbnail" alt="...">
+            <form class="forms-sample" asp-action="UpdateCourseContent" enctype="multipart/form-data">
+                
+                <input type="text" hidden name="contentId" value="@Model.Item1.ContentId" />
+                <input type="text" hidden name="courseId" value="@Model.Item1.CourseId" />
+                <div class="form-group">
+                    <label for="exampleInputUsername1">Title</label>
+                    <input type="text" class="form-control" id="exampleInputUsername1" placeholder="title" name="title" value="@Model.Item1.Title">
+                </div>
+                <div class="form-group">
+                    <label for="exampleInputEmail1">Description</label>
+                    <input type="text" class="form-control" id="exampleInputEmail1" placeholder="description" name="description" value="@Model.Item1.Description">
+                </div>
+
+                <div class="form-group">
+                    <label>Content Level</label>
+                    <select class="form-control select2" name=level>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="exampleInputConfirmPassword1">Attachment</label>
+                    <input type="file" class="form-control" id="exampleInputConfirmPassword1" placeholder="File" name="file">
+                </div>
+                <div class="form-group">
+                    <label>Content Type</label>
+                    <select class="form-control select2" name=contentTypeId>
+                        @foreach (var item in Model.Item2)
+                        {
+                            <option value="@item.ContentTypeId">@item.Name</option>
+                        }
+                    </select>
+                </div>
+                <br />
+                <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                <button class="btn btn-light" asp-action="MyCourses">Cancel</button>
+            </form>
+        </div>
+    </div>
+</div>

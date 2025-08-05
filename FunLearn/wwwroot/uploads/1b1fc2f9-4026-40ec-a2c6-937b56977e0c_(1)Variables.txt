@@ -1,0 +1,46 @@
+//Numeric 
+byte number1=100;
+Console.WriteLine("Byte :"+number1);//string concatination
+Console.WriteLine("Byte : {0}", number1);//placeholder
+Console.WriteLine($"Byte : {number1}");//string interpolaitions
+short number2=1000;
+//Console.WriteLine($"byte : {number1} \n Short {number2}");
+Console.WriteLine("short :"+number2);
+Console.WriteLine("short : {0}",number2);
+Console.WriteLine($"short : {number2}");
+int number3=1000000;
+Console.WriteLine("int :"+number3);
+Console.WriteLine("Int : {0}", number3);
+Console.WriteLine($"Int : {number3}");
+long number4=3000000000000;
+Console.WriteLine("long :"+number4);
+Console.WriteLine("long : {0}", number4);
+Console.WriteLine($"long : {number4}");
+float number5=85.39621585555555555555555555F;
+Console.WriteLine("float :"+number5);
+Console.WriteLine("float : {0}", number5);
+Console.WriteLine($"float : {number5}");
+decimal number7 = 85.39621585555555555555555555M;
+Console.WriteLine("decimal :"+number7);
+Console.WriteLine("decimal : {0}", number7);
+Console.WriteLine($"decimal : {number7}");
+double number6 = 85.39621585555555555555555555;
+Console.WriteLine("double :"+number6);
+Console.WriteLine("double : {0}", number6);
+Console.WriteLine($"double : {number6}");
+
+//Text 
+char singleCharacter = '$';
+Console.WriteLine("char :"+singleCharacter);
+Console.WriteLine("char : {0}", singleCharacter);
+Console.WriteLine($"char : {singleCharacter}");
+string text = "Jasser Say Welcome";
+Console.WriteLine("string :"+text);
+Console.WriteLine("string : {0}", text);
+Console.WriteLine($"string : {text}");
+
+//Boolean 
+bool IsBoolean = false;
+Console.WriteLine("bool :"+IsBoolean);
+Console.WriteLine("bool : {0}", IsBoolean);
+Console.WriteLine($"bool : {IsBoolean}");

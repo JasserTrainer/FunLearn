@@ -1,0 +1,42 @@
+﻿@model List<User>
+@{
+    var courseId = ViewBag.CourseId;
+    Layout = "_LayoutParent";
+}
+<div class="container" style="padding:10px;">
+<h1>Enroll Users in Course</h1>
+
+@using (Html.BeginForm("RegisterChildInCourse", "Partner", FormMethod.Post))
+{
+    <input type="hidden" name="CourseId" value="@ViewBag.CourseId" />
+    <table class="table">
+        <thead>
+            <tr>
+                <th></th>
+                <th>User ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <!-- Add more columns as needed -->
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>
+                        <input type="checkbox" name="selectedUsers" value="@user.UserId" />
+                    </td>
+                    <td>@user.UserId</td>
+                    <td>@user.FirstName</td>
+                    <td>@user.Email</td>
+                    <td>@user.Phone</td>
+                    <!-- Display more user information as needed -->
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <button type="submit" class="btn btn-primary">Enroll Selected Users</button>
+}
+</div>

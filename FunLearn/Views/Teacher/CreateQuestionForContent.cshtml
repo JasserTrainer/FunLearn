@@ -1,0 +1,84 @@
+﻿@{
+    Layout = "_LayoutTeacher";
+    var id = ViewBag.questionId;
+}
+<div class="row">
+    <div class="col-md-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Create Question Form</h4>
+                <p class="card-description">
+                    Create a new question for the specified content
+                </p>
+                <form class="forms-sample" asp-action="CreateQuestionForContent" enctype="multipart/form-data">
+                    <input type="text" hidden name="contentId" value="@ViewBag.ContentId" />
+
+                    <div class="form-group">
+                        <label for="title">Title</label>
+                        <input type="text" class="form-control" id="title" placeholder="Title" name="title">
+                    </div>
+                    <div class="form-group">
+                        <label for="isMultiple">Type</label>
+                        <select class="form-control" id="Type" name="type">
+                            <option value="Text">Text</option>
+                            <option value="MultipleChoiceQuestion">Multiple Choice Question</option>
+                            <option value="MatchingImage">Matching Image</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <input type="text" class="form-control" id="description" placeholder="Description" name="description">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="isMultiple">Is Multiple Choice</label>
+                        <select class="form-control" id="isMultiple" name="isMultiple">
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="answer1">Answer 1</label>
+                        <input type="text" class="form-control" id="answer1" placeholder="Answer 1" name="answer1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="answer2">Answer 2</label>
+                        <input type="text" class="form-control" id="answer2" placeholder="Answer 2" name="answer2">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="answer3">Answer 3</label>
+                        <input type="text" class="form-control" id="answer3" placeholder="Answer 3" name="answer3">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="answer4">Answer 4</label>
+                        <input type="text" class="form-control" id="answer4" placeholder="Answer 4" name="answer4">
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="isMultiple">Which Is The Correct Choice</label>
+                        <select class="form-control" id="corrcetIndex" name="corrcetIndex">
+                            <option value="0">Answer 1 </option>
+                            <option value="1">Answer 2</option>
+                            <option value="2">Answer 3</option>
+                            <option value="3">Answer4</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="file">Attachment</label>
+                        <input type="file" class="form-control" id="file" name="file">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                    <a href="@Url.Action("MyContents", "Content")" class="btn btn-light">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

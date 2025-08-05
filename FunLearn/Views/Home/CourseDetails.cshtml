@@ -1,0 +1,67 @@
+﻿@model CourseCategory;
+@{
+    var count1 =ViewBag.students          ;
+    var count2 =ViewBag.contents          ;
+    var count3 = ViewBag.question;
+}
+<div class="ftco-blocks-cover-1">
+    <!-- data-stellar-background-ratio="0.5" style="background-image: url('images/hero_1.jpg')" -->
+    <div class="site-section-cover overlay" data-stellar-background-ratio="0.5" style="background-image: url('images/hero_1.jpg')">
+        <div class="container">
+            <div class="row align-items-center ">
+
+                <div class="col-md-5 mt-5 pt-5">
+                    <span class="text-cursive h5 text-red">Course Details</span>
+                    <h1 class="mb-3 font-weight-bold text-teal">Welcome In @Model.Course.Title</h1>
+                    <p><a asp-action="Index" class="text-white">Home</a> <span class="mx-3">/</span> <strong>Course Details</strong></p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="site-section">
+    <div class="container">
+        <div class="row mb-5">
+        </div>
+        <div class="row">
+            <div class="container">
+                <div class="col-md-4" style="margin: auto;">
+                    <img src="~/uploads/@Model.Course.Image" class="card-img-top" alt="Course Image" style="width: 100%; height: auto;">
+                </div>
+                    <div class="col-md-8" style="margin: auto;">
+                        <div class="card" style="margin: 30px auto; background-color: #fff; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); overflow: hidden;">
+                            
+                            <div class="card-body" style="padding: 20px;">
+                                <h2 class="card-title" style="font-size: 2rem; margin-bottom: 10px; color: #333;">@Model.Course.Title</h2>
+                            <p class="card-text" style="font-size: 1.1rem; margin-bottom: 15px; color: #666;">@Model.Course.Description</p>
+                            <p class="card-text" style="font-size: 1.5rem; font-weight: 700; color: #007bff; margin-bottom: 10px;">$ @Model.Course.Price</p>
+                            <p class="card-text" style="font-size: 1rem; color: #999; margin-bottom: 20px;">Category: @Model.Category.Name</p>
+                                <a style="font-size: 1rem; padding: 10px 20px; border: none; border-radius: 5px; background-color: #007bff; color: #fff; cursor: pointer; transition: background-color 0.3s ease;"
+                               asp-action="EnrollInCourse" asp-route-courseId="@Model.Course.CourseId">Enroll Now</a>
+                                <div class="course-info" style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                                    <div style="text-align: center;">
+                                        <i class="fas fa-users" style="font-size: 1.5rem; color: #007bff; margin-bottom: 5px;"></i>
+                                        <span style="display: block; font-size: 1rem; color: #333;">@count1 Students</span>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <i class="fas fa-clock" style="font-size: 1.5rem; color: #007bff; margin-bottom: 5px;"></i>
+                                    <span style="display: block; font-size: 1rem; color: #333;">@count2 Content</span>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <i class="fas fa-star" style="font-size: 1.5rem; color: #007bff; margin-bottom: 5px;"></i>
+                                    <span style="display: block; font-size: 1rem; color: #333;">@count3 Questions</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <script>
+        </div>
+    </div>
+</div>
+

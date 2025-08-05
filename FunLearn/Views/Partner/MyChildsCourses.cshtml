@@ -1,0 +1,42 @@
+﻿@model List<ChildCourseDTO>;
+@{
+    Layout = "_LayoutParent";
+}
+<div class="row">
+    <div class="col-md-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <p class="card-title mb-0">Students </p>
+                <div class="table-responsive">
+                    <table class="table table-striped table-borderless">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Registration Date</th>
+                                <th>Course Name</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="font-weight-bold">@item.Student.FirstName</td>
+                                    <td class="font-weight-medium">
+                                        <div class="badge badge-success">
+                                            @item.Regstation.RegistrationDate
+                                        </div>
+                                    </td>
+                                    <td class="font-weight-bold">@item.Course.Title</td>
+                                    <td>
+                                        <a asp-action="GetChildProfileById" asp-route-studentId="@item.Student.UserId" asp-route-courseId="@item.Course.CourseId" class="btn btn-success">Student Account</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,57 @@
+﻿@model List<CourseContentQuestionDTO>
+@{
+    Layout = "_LayoutStudent";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Questions</h2>
+    <form asp-action="CreateStudentQuestionRecord" method="post">
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h4 class="card-title">@Model[i].Question.Title</h4>
+                    @if (!string.IsNullOrEmpty(Model[i].Question.ImagePath))
+                    {
+                        <img src="~/uploads/@Model[i].Question.ImagePath" class="img-fluid mb-3" alt="Question Image" />
+                    }
+                    @if (!string.IsNullOrEmpty(Model[i].Question.AudioPath))
+                    {
+                        <audio controls class="mb-3">
+                            <source src="~/uploads/@Model[i].Question.AudioPath" type="audio/mpeg">
+                            Your browser does not support the audio tag.
+                        </audio>
+                    }
+                    @if (!string.IsNullOrEmpty(Model[i].Question.VideoPath))
+                    {
+                        <video controls class="mb-3" width="100%">
+                            <source src="~/uploads/@Model[i].Question.VideoPath" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    }
+                    <p>@Model[i].Question.Description</p>
+
+                    <input type="hidden" name="QuestionIds[@i]" value="@Model[i].Question.QuestionId" />
+
+                    @if (Model[i].Question.IsMultipleChoice == true)
+                    {
+                        <div class="form-group">
+                            <label><input type="radio" name="Answers[@i]" value="@Model[i].Question.Answer1" /> @Model[i].Question.Answer1</label><br />
+                            <label><input type="radio" name="Answers[@i]" value="@Model[i].Question.Answer2" /> @Model[i].Question.Answer2</label><br />
+                            <label><input type="radio" name="Answers[@i]" value="@Model[i].Question.Answer3" /> @Model[i].Question.Answer3</label><br />
+                            <label><input type="radio" name="Answers[@i]" value="@Model[i].Question.Answer4" /> @Model[i].Question.Answer4</label>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="form-group">
+                            <label for="Answers[@i]">Answer</label>
+                            <textarea class="form-control" id="Answers[@i]" name="Answers[@i]" rows="3"></textarea>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+        <button type="submit" class="btn btn-primary">Submit Answers</button>
+    </form>
+</div>

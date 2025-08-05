@@ -1,0 +1,91 @@
+﻿@model Content
+@{
+    Layout = "_LayoutTeacher";
+}
+<div class="row">
+    <div class="col-md-12">
+        <a asp-action="MyCourseProfile" asp-route-courseId="@Model.CourseId" class="btn btn-success btn-sm">Back To My Content</a>
+    </div>
+    <div class="col-md-12 grid-margin stretch-card">
+        <div class="card video-card">
+            <div class="card-body">
+                <div class="video-container" style="height:400px!important;">
+                    <video id="courseVideo" controls>
+                        <source src="~/uploads/@Model.AttachmentPath" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .video-card {
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        overflow: hidden;
+        transition: transform 0.3s;
+        background-color: #f8f9fa;
+    }
+
+        .video-card:hover {
+            transform: scale(1.02);
+        }
+
+    .video-container {
+        position: relative;
+        padding-bottom: 56.25%; /* 16:9 aspect ratio */
+        height: 0;
+        overflow: hidden;
+        max-width: 100%;
+        background: #000;
+        border-radius: 8px;
+    }
+
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+        }
+
+    .card-body {
+        padding: 20px;
+    }
+</style>
+<script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var video = document.getElementById('courseVideo');
+            var hasCalledAction = false;
+
+            video.addEventListener('timeupdate', function () {
+                var currentTime = video.currentTime;
+                var duration = video.duration;
+
+                if (!hasCalledAction && currentTime >= duration * 0.9) {
+                    hasCalledAction = true;
+
+                    fetch('@Url.Action("CompleteVideoContent", new { contentId = Model.CourseId })', {
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                        }
+                    })
+                        .then(response => {
+                            if (response.ok) {
+                                console.log('Action called successfully');
+                            } else {
+                                console.error('Failed to call action');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                        });
+                }
+            });
+        });
+    </script>

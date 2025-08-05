@@ -1,0 +1,46 @@
+﻿@model List<CourseStudentDetails>;
+@{
+    Layout = "_LayoutStudent";
+}
+<div class="row">
+    <div class="col-md-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <p class="card-title mb-0">Students </p>
+                <div class="table-responsive">
+                    <table class="table table-striped table-borderless">
+                        <thead>
+                            <tr>
+                                <th>Id</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Registration Date</th>
+                                <th>Course Name</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.Student.UserId</td>
+                                    <td class="font-weight-bold">@item.Student.FirstName</td>
+                                    <td>@item.Student.Email</td>
+                                    <td class="font-weight-medium">
+                                        <div class="badge badge-success">
+                                            @item.Regstation.RegistrationDate
+                                        </div>
+                                    </td>
+                                    <td class="font-weight-bold">@item.Course.Title</td>
+                                    <td>
+                                        <a asp-action="MyCourseProfile" asp-route-courseId="@item.Course.CourseId" class="btn btn-success">Course Details</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

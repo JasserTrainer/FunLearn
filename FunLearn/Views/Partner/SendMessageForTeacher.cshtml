@@ -1,0 +1,28 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "_LayoutParent";
+}
+<div class="col-md-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Send Message to Teacher</h4>
+            <form asp-action="SendMessageForTeacher" method="post">
+                <input type="hidden" name="teacherId" value="@ViewBag.TeacherId" />
+                <input type="hidden" name="courseId" value="@ViewBag.CourseId" />
+
+                <div class="form-group">
+                    <label for="inputTitle">Title</label>
+                    <input type="text" class="form-control" id="inputTitle" placeholder="Enter message title" name="title">
+                </div>
+                <div class="form-group">
+                    <label for="inputBody">Message Body</label>
+                    <textarea class="form-control" id="inputBody" rows="5" placeholder="Enter message body" name="body"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary mr-2">Send Message</button>
+                <a class="btn btn-light" asp-action="Index">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>

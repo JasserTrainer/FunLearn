@@ -1,0 +1,44 @@
+﻿@model List<Category>;
+@{
+    Layout = "_LayoutTeacher";
+}
+<div class="col-md-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Creation Form</h4>
+            <p class="card-description">
+                Create New Course In The Site
+            </p>
+            <form class="forms-sample" asp-action="CreateCourse" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="exampleInputUsername1">Title</label>
+                    <input type="text" class="form-control" id="exampleInputUsername1" placeholder="title" name="title">
+                </div>
+                <div class="form-group">
+                    <label for="exampleInputEmail1">Description</label>
+                    <input type="text" class="form-control" id="exampleInputEmail1" placeholder="description" name="description">
+                </div>
+                <div class="form-group">
+                    <label for="exampleInputPassword1">Price</label>
+                    <input type="number" step="0.01" class="form-control" id="exampleInputPassword1" placeholder="price" name="price">
+                </div>
+                <div class="form-group">
+                    <label for="exampleInputConfirmPassword1">Image</label>
+                    <input type="file" class="form-control" id="exampleInputConfirmPassword1" placeholder="File" name="image">
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select class="form-control select2" name=categoryId>
+                        @foreach (var item in Model)
+                        {
+                            <option value="@item.CategotyId">@item.Name</option>
+                        }
+                    </select>
+                </div>            
+                <br />
+                <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                <button class="btn btn-light" asp-action="MyCourses">Cancel</button>
+            </form>
+        </div>
+    </div>
+</div>

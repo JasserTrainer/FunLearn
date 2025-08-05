@@ -1,0 +1,42 @@
+﻿@model List<CourseContentQuestionDTO>;
+@{
+    Layout = "_LayoutTeacher";
+    var id = ViewBag.contentId;
+}
+<div class="row">
+    <div class="col-md-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <p class="card-title mb-0">Questions</p>
+                <br />
+                <a asp-action="CreateQuestionForContent" asp-route-Id="@id" class="btn btn-warning">Create New Question</a>
+                <div class="table-responsive">
+                    <table class="table table-striped table-borderless">
+                        <thead>
+                            <tr>
+                                <th>Id</th>
+                                <th>Title</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                             
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach(var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.Question.QuestionId</td>
+                                    <td>@item.Question.Title</td>
+                                    <td class="font-weight-medium"><div class="badge badge-success">Active</div></td>
+                                    <td colspan="2">
+                                        <a asp-action="UpdateQuestionForContent2" asp-route-Id="@item.Question.QuestionId" class="btn btn-warning">View Details And Edit</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

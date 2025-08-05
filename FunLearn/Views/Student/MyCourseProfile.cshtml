@@ -1,0 +1,129 @@
+﻿@{
+    var courseStudentDetails = ViewBag.CourseStudentDetails;
+    var courseContents = ViewBag.CourseContents;
+    var studentCourseContents = ViewBag.StudentCourseContents;
+    Layout = "_LayoutStudent";
+}
+<div class="container mt-5" style="height: 80%!important;">
+    <h2 class="mb-4">Course Details</h2>
+    <ul class="nav nav-tabs" id="courseDetailsTab" role="tablist">
+        <li class="nav-item">
+            <a class="nav-link active" id="course-tab" data-toggle="tab" href="#course" role="tab" aria-controls="course" aria-selected="true">Course</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" id="student-tab" data-toggle="tab" href="#student" role="tab" aria-controls="student" aria-selected="false">Student</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" id="content-tab" data-toggle="tab" href="#content" role="tab" aria-controls="content" aria-selected="false">Content</a>
+        </li>
+    </ul>
+    <div class="tab-content" id="courseDetailsTabContent">
+        <div class="tab-pane fade show active" id="course" role="tabpanel" aria-labelledby="course-tab">
+            <!-- Course Details -->
+            <h3 class="mt-4">Course Information</h3>
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <th>Title</th>
+                        <td>@courseStudentDetails.Course.Title</td>
+                    </tr>
+                    <tr>
+                        <th>Description</th>
+                        <td>@courseStudentDetails.Course.Description</td>
+                    </tr>
+                    <tr>
+                        <th>Price</th>
+                        <td>@courseStudentDetails.Course.Price</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="tab-pane fade" id="student" role="tabpanel" aria-labelledby="student-tab">
+            <!-- Student Details -->
+            <h3 class="mt-4">Student Information</h3>
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <th>Student Name</th>
+                        <td>@courseStudentDetails.Student.FirstName @courseStudentDetails.Student.LastName</td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td>@courseStudentDetails.Student.Email</td>
+                    </tr>
+                    <tr>
+                        <th>Parent Name</th>
+                        <td>@courseStudentDetails.Parent.FirstName @courseStudentDetails.Parent.LastName</td>
+                    </tr>
+                    <tr>
+                        <th>Parent Email</th>
+                        <td>@courseStudentDetails.Parent.Email</td>
+                    </tr>
+                    <tr>
+                        <th>Registration Date</th>
+                        <td>@courseStudentDetails.Regstation.RegistrationDate</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="tab-pane fade" id="content" role="tabpanel" aria-labelledby="content-tab">
+            <!-- Content Details -->
+            <h3 class="mt-4">Course Content</h3>
+            <table class="table table-bordered">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Title</th>
+                        <th>Type</th>
+                        <th>Watch / Download</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var content in courseContents)
+                    {
+                        <tr>
+                            <td>@content.Content.Title</td>
+                            <td>@content.ContentType.Name</td>
+                            <td>
+                                @if (content.ContentType.ContentTypeId == 1)
+                                {
+                                    <a asp-action="WatchDownloadContent" asp-route-contentId="@content.Content.ContentId" class="btn btn-warning btn-sm">Watch</a>
+                                }
+                                else
+                                {
+                                    <a asp-action="WatchDownloadContent" asp-route-contentId="@content.Content.ContentId" class="btn btn-warning btn-sm">Download</a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <h3 class="mt-4">Completed Content</h3>
+            <table class="table table-bordered">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Title</th>
+                        <th>Type</th>
+                        <th>Completion Status</th>
+                        <th>Load Questions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var studentContent in studentCourseContents)
+                    {
+                        <tr>
+                            <td>@studentContent.Content.Title</td>
+                            <td>@studentContent.ContentType.Name</td>
+
+                            <td>Completed</td>
+                            <td>
+
+                                <a asp-action="GetGames" asp-route-contentId="@studentContent.Content.ContentId" class="btn btn-warning btn-sm">Get Questions</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
